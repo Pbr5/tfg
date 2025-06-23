@@ -2,13 +2,13 @@ import axios from 'axios';
 
 async function getOllamaResponse(prompt:string) {
   try {
-    // Realiza la solicitud al servidor de Ollama
+
     const response = await axios.post('http://localhost:11434/api/generate', {
-      model: 'tinyllama', // Cambia esto si utilizas otro modelo
+      model: 'tinyllama', //Cambiar esto si utilizas otro modelo
       prompt: prompt,
       stream:false,
     });
-    // Devuelve la respuesta generada
+    //Devuelve la respuesta generada
     return response.data.response;
   } catch (error) {
     console.error('Error al conectar con Ollama:', error);

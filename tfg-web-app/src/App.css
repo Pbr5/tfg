@@ -1,18 +1,33 @@
-/* Estilos globales para la página */
+/* App.css */
+
+/* --- GLOBAL RESET AND FULL HEIGHT SETUP --- */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
 #root {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
 }
 
 /* Estilos para el encabezado (titulo) */
 h1 {
-  background-color: #242424; /* Fondo naranja cobrizo suave */
-  color: #fa7a10aa; /* Titulo en color negro */
+  background-color: #242424;
+  color: #fa7a10aa;
   padding: 1rem;
-  border-radius: 8px; /* Bordes redondeados */
-  display: inline-block; /* Hace que el fondo se ajuste al tamaño del texto */
+  border-radius: 8px;
+  display: inline-block;
 }
 
 /* Estilos para el logo */
@@ -58,48 +73,144 @@ h1 {
 }
 
 /* Estilo para el campo de entrada de texto (chatbox) */
-.MuiTextField-root {
-  background-color: #ffffff; /* Fondo blanco para el input */
-  border-radius: 8px; /* Bordes redondeados */
-  padding: 0.5rem;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Sombra sutil */
+.MuiInputBase-root {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
-.MuiButton-root {
-  margin-top: 1rem;
-  margin-right: 1rem;
+.MuiTextField-root {
+  width: 100%;
 }
 
 /* Botón de enviar */
 .MuiButton-contained {
-  background-color: #fa7a10; /* Naranja cobrizo */
+  background-color: #fa7a10;
   color: white;
-  &:hover {
-    background-color: #ff8c00; /* Naranja más brillante */
-  }
+}
+.MuiButton-contained:hover {
+  background-color: #ff8c00;
 }
 
-/* Estilo del contenedor para el texto de la respuesta */
-.MuiBox-root {
-  margin-top: 1rem;
+/* CUSTOM STYLES */
+
+/* AppBar / Header */
+.app-bar {
+  background-color: #ff8c42 !important;
+  border-bottom: 1px solid #fa7a10;
 }
+
+.app-bar-title {
+  font-family: 'Bacalisties', Arial, sans-serif !important;
+  font-weight: 700 !important;
+  font-size: 2.2rem !important;
+  color: #242424 !important;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Empty Chat Window */
+.empty-chat-placeholder {
+  font-size: 1.2rem;
+  padding: 40px;
+  border: 1px dashed #666;
+  border-radius: 8px;
+  background-color: #2a2a2a;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  box-sizing: border-box;
+}
+
+/* Drawer / Sidebar */
+.drawer-paper {
+  background-color: #1e1e1e !important;
+  color: #f5f5f5 !important;
+  overflow-y: hidden !important;
+}
+
+.drawer-header {
+  background-color: #ff8c42;
+  color: #242424 !important;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: none !important;
+}
+
+.drawer-new-chat-button {
+  background-color: #fa7a10 !important;
+  color: white !important;
+  border-radius: 20px !important;
+  font-weight: bold !important;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.drawer-new-chat-button:hover {
+  background-color: #ff8c00 !important;
+}
+
+.drawer-list-item {
+  border-bottom: 1px solid #333 !important;
+}
+
+.drawer-list-item.Mui-selected {
+  background-color: #fa7a1044 !important;
+  border-left: 4px solid #fa7a10;
+}
+
+.drawer-list-item-text-primary {
+  color: #f5f5f5 !important;
+  font-weight: 500 !important;
+}
+
+.drawer-list-item-text-secondary {
+  color: #aaaaaa !important;
+  font-size: 0.8rem !important;
+}
+
+/* Styling for the TextField when editing session name */
+.session-name-edit-field .MuiInputBase-input {
+  color: white !important; /* Force text color to white */
+  padding: 8px 0px;
+}
+
+.session-name-edit-field .MuiInput-underline:before {
+  border-bottom-color: #666 !important;
+}
+
+.session-name-edit-field .MuiInput-underline:after {
+  border-bottom-color: #fa7a10 !important;
+}
+
+.session-name-edit-field .MuiInput-underline:hover:not(.Mui-disabled):before {
+  border-bottom-color: #999 !important;
+}
+
+/* Specific background and text color for the input itself */
+.chat-name-edit-input {
+  background-color: #333 !important; /* Dark background for the input area */
+  color: white !important; /* Text color inside the input */
+  border-radius: 4px; /* Slightly rounded corners for the input */
+  padding: 4px 8px; /* Padding inside the input */
+}
+
+
 @font-face {
-  font-family: 'Archattson Hollmytro'; 
-  src: url('/Archattson-Hollmytro.otf') format('opentype'); 
+  font-family: 'Archattson Hollmytro';
+  src: url('/Archattson-Hollmytro.otf') format('opentype');
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'Bacalisties'; 
-  src: url('/Bacalisties.ttf') format('truetype'); 
+  font-family: 'Bacalisties';
+  src: url('/Bacalisties.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
 
 @font-face {
-  font-family: 'Hijrnotes'; 
-  src: url('/Hijrnotes.ttf') format('truetype'); 
+  font-family: 'Hijrnotes';
+  src: url('/Hijrnotes.ttf') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
