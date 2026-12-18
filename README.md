@@ -1,101 +1,97 @@
-# tfg
-Aplicación para Dungeon Masters y jugadores que escucha partidas de rol en tiempo real, genera notas automáticas, y ofrece asistencia rápida para reglas y creación de contenido.
-# Herramienta de Asistencia para Dungeon Masters y Jugadores
+# 🎲 Asistente de IA para másteres y jugadores de rol de mesa (TTRPG)
 
-## Problemas Identificados
+> Trabajo de Fin de Grado · Grado en Ingeniería Telemática · Universidad Carlos III de Madrid (2024 - 2025)
+> **Autora:** Patricia Barbero Rodríguez · **Tutora:** Iria Estévez Ayres
 
-1. **Gestión de Notas:** Dificultad para llevar notas detalladas durante una sesión siendo Dungeon Master.  
-2. **Falta de Ideas Creativas:** Escasez de inspiración para aspectos del mundo, misiones y NPCs.  
-3. **Ayuda con Mecánicas:** Necesidad de soporte rápido para interpretar reglas o resolver dudas.  
+Asistente conversacional que ayuda a los directores de juego (másteres) de juegos de rol de mesa con dos de las tareas de preparación que más tiempo llevan: **la creación de mundos** (worldbuilding) y **la creación de personajes**.
 
-## Soluciones Propuestas
-
-- **Procesamiento en Tiempo Real:** La herramienta escucha las partidas y transforma la información en notas automáticas.  
-- **Asistente Inteligente (Nth1):** Responde preguntas basadas en las notas generadas durante la sesión.  
-- **Asistente de Reglas (Nth2):** Ofrece ayuda rápida sobre mecánicas y reglas del juego.  
+El asistente usa un modelo **Llama 3.1 8B Instruct ajustado con LoRA** y se ejecuta **en local con Ollama**, así que funciona sin depender de APIs de pago y **las conversaciones nunca salen del navegador del usuario**. Todo el entrenamiento se hizo con hardware gratuito: una única GPU T4 de Google Colab.
 
 ---
 
-## Progreso del Proyecto
+## ✨ Funcionalidades
 
-1. **Creación de Cuenta de GitHub**  
-   - Elegí GitHub por su comunidad activa, repositorios gratuitos, integración con herramientas y visibilidad para proyectos públicos o colaborativos.  
+- 💬 **Chat con el asistente** para crear mundos, facciones, lugares y personajes no jugadores (PNJ).
+- 🧠 **Respuestas con contexto:** el modelo tiene en cuenta toda la conversación.
+- 🗂️ **Gestión de sesiones:** crear, abrir y retomar conversaciones.
+- 🔒 **Privacidad:** el historial se guarda solo en el navegador (localStorage), no en un servidor.
+- 🖥️ **Ejecución 100 % local** del modelo con Ollama.
 
-2. **Elección de Nombre de Usuario**  
-   - Decidí un nombre profesional para mantener consistencia en entornos laborales y personales.  
+## 🏗️ Arquitectura
 
-3. **Creación de Repositorio**  
-   - Configuré un repositorio para alojar el proyecto y mantener control de versiones.  
+```
+Navegador (React + Material-UI)
+   │  construye el prompt con el historial y lo guarda en localStorage
+   ▼
+Proxy Express.js
+   │  reenvía la petición
+   ▼
+Ollama (local) ── modelo Llama 3.1 8B ajustado (GGUF)
+```
 
-4. **Configuración de Credenciales de Git**  
-   - Configuré las credenciales de Git para facilitar la autenticación desde mi equipo local.  
+1. El frontend en **React** con **Material-UI** muestra el chat y gestiona las sesiones.
+2. Al enviar un mensaje, construye el prompt con el historial usando el formato de chat de Llama 3.
+3. Un pequeño **proxy en Express.js** reenvía la petición al servidor local de **Ollama**.
+4. Ollama ejecuta el modelo ajustado y devuelve la respuesta.
 
-5. **Clonación del Repositorio**  
-   - Usé `git clone` para acceder al repositorio desde mi ordenador y comenzar el desarrollo local.  
+## 🧪 Fine-tuning del modelo
 
-6. **Instalacion de las dependencias de npm necesarias para el proyecto**
+| Parámetro | Valor |
+|---|---|
+| Modelo base | Llama 3.1 8B Instruct, cuantizado a 4 bits |
+| Técnica | LoRA (r = 16, α = 16, dropout 0,05) con el framework **Unsloth** |
+| Datos | Dos datasets públicos de Dungeons & Dragons en Hugging Face (historias de personajes y worldbuilding), 350 ejemplos por tarea |
+| Hardware | 1 × GPU NVIDIA T4 (Google Colab gratuito), unos 175 minutos de entrenamiento |
+| Exportación | Pesos LoRA fusionados, exportados a **GGUF** y servidos con **Ollama** |
 
-# Herramienta de Asistencia para Dungeon Masters y Jugadores
+Las pérdidas de entrenamiento y validación bajaron juntas (de 2,86 a 1,76 y de 2,95 a 1,79), sin señales de sobreajuste.
 
-## Instalación y Configuración del Entorno de Desarrollo
+## 📊 Evaluación
 
-### **Dependencias y Herramientas Instaladas**
+El sistema se evaluó en cuatro partes:
 
-1. **Node.js y npm**  
-   - Instalamos Node.js y npm para gestionar dependencias y ejecutar scripts.  
-   - Aseguramos que la variable de entorno `PATH` incluya la ruta de Node.js.  
-   - Verificamos la instalación con:  
-     ```bash
-     node -v
-     npm -v
-     ```
+1. **Entrenamiento:** curvas de pérdida y consumo de recursos.
+2. **Métricas automáticas:** BERTScore, similitud de embeddings, diversidad léxica, distinct-n y perplejidad. Apenas cambiaron tras el ajuste.
+3. **Requisitos:** se comprobó que se cumplían todos los requisitos funcionales y no funcionales.
+4. **Evaluación con usuarios**, que es la parte más importante:
+   - **Estudio a ciegas** con hasta 27 personas que puntuaron textos del modelo ajustado, del modelo base y escritos por humanos, sin saber cuál era cuál.
+   - **Sesiones prácticas** con másteres que usaron la aplicación con los dos modelos.
 
-2. **Vite (React + TypeScript)**  
-   - Usamos Vite para crear el proyecto base con React y TypeScript.  
-   - Comando ejecutado:  
-     ```bash
-     npm create vite@latest tfg-web-app --template react-ts
-     ```
+**Resultados principales:**
 
-3. **Sass**  
-   - Instalamos Sass para la gestión avanzada de estilos con preprocesadores.  
-   - Comando ejecutado:  
-     ```bash
-     npm install sass
-     ```
+- El modelo ajustado obtuvo **puntuaciones iguales o superiores al modelo base en todos los criterios**.
+- En las sesiones prácticas, los másteres **prefirieron el modelo ajustado en las dos tareas (7 a 2)**, con mejoras significativas en coherencia y creatividad al crear personajes.
+- En **worldbuilding**, el modelo ajustado fue **el preferido incluso por delante de los textos escritos por humanos**.
+- Un **análisis de sesgos** detectó sesgos de género, estéticos y de representación, presentes tanto en el modelo base como en el ajustado.
 
-4. **ESLint**  
-   - Configuramos ESLint para mantener la calidad del código y seguir buenas prácticas en React y TypeScript.  
-   - Instalamos las dependencias necesarias:  
-     ```bash
-     npm install eslint eslint-plugin-react eslint-plugin-react-hooks @typescript-eslint/parser @typescript-eslint/eslint-plugin --save-dev
-     ```  
-   - Configuramos `.eslintrc.json` con reglas básicas para React y TypeScript.  
+## 🛠️ Tecnologías
 
-5. **Material-UI**  
-   - Añadimos Material-UI para un sistema de diseño moderno y componentes reutilizables.  
-   - Comando ejecutado:  
-     ```bash
-     npm install @mui/material @emotion/react @emotion/styled
-     ```
-   - Para iconos:  
-     ```bash
-     npm install @mui/icons-material
-     ```
+**IA:** Python · Llama 3.1 8B · LoRA · Unsloth · Hugging Face (Transformers, Datasets) · PyTorch · GGUF · Ollama
+**Aplicación:** React · TypeScript · Vite · Material-UI · Sass · Express.js · ESLint
 
----
+## 🚀 Cómo ejecutarlo
 
-### **Progreso del Proyecto**
+**Requisitos:** Node.js y npm, y [Ollama](https://ollama.com/) instalado.
 
-- Configuramos Node.js y npm.  
-- Creamos un proyecto base con React y TypeScript usando Vite.  
-- Añadimos Sass para estilos.  
-- Configuramos ESLint para seguir buenas prácticas de desarrollo.  
-- Instalamos Material-UI para mejorar el diseño de la interfaz.  
+1. Clona el repositorio e instala las dependencias:
+   ```bash
+   git clone https://github.com/Pbr5/tfg.git
+   cd tfg/tfg-web-app
+   npm install
+   ```
+2. Registra el modelo ajustado en Ollama (necesitas el archivo `.gguf` y su `Modelfile`):
+   ```bash
+   ollama create NOMBRE-DEL-MODELO -f Modelfile
+   ```
+3. Arranca la aplicación:
+   ```bash
+   npm run dev
+   ```
 
+## ⚠️ Limitaciones
 
----
-en base al input del usuario y utilizando los archivos como contexto seleccionado te genera unas notas descargables
-podra responder a distintas preguntas del usuario en base a las notas generadas y al contexto seleccionado
+- Datos y entrenamiento a pequeña escala (350 ejemplos por tarea en una GPU gratuita).
+- Las diferencias en las puntuaciones son consistentes, pero en su mayoría pequeñas.
+- Los sesgos detectados se analizaron, pero no se corrigieron.
 
-#f5e800
+**Trabajo futuro:** un estudio con más usuarios, más datos de entrenamiento, comparar con otros modelos abiertos (Mistral, Phi-3, Gemma) y añadir RAG para que el asistente use el material de la campaña del usuario.
